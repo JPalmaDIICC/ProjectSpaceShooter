@@ -138,7 +138,10 @@ public class TwinBee : MonoBehaviour
     }
 
     private void Onshot(InputAction.CallbackContext ctx)
-    {
-        mustShot = true;
-    }
+   {
+    if (Time.timeScale == 0f)
+        return;
+
+    mustShot = true;
+   }
 }
