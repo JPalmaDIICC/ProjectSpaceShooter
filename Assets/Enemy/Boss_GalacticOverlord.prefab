@@ -212,6 +212,7 @@ MonoBehaviour:
   phase1Interval: 2
   phase2Interval: 1.8
   phase3Interval: 1.5
+  explosionPrefab: {fileID: 4216747916186471109, guid: 5ad2fc7565da1c34cb5bf2f19168d69b, type: 3}
 --- !u!1 &5651809426891403971
 GameObject:
   m_ObjectHideFlags: 0

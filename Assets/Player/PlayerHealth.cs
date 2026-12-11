@@ -34,6 +34,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentLives = Mathf.Max(
             0, currentLives - damage);
+        AudioManager.Instance?.PlayDamage();
 
         Debug.Log("Vidas restantes: " + currentLives);
 

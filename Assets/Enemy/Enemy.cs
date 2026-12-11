@@ -25,6 +25,9 @@ public class Enemy : MonoBehaviour
     [Header("Score")]
     [SerializeField] private int scoreValue = 100;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject explosionPrefab;
+
     private int currentHealth;
     private bool isDestroyed = false;
     private float initialX;
@@ -117,9 +120,19 @@ public class Enemy : MonoBehaviour
 }
 
     
+
 private void Die()
 {
     isDestroyed = true;
+
+    if (explosionPrefab != null)
+    {
+        Instantiate(
+            explosionPrefab,
+            transform.position,
+            Quaternion.identity
+        );
+    }
 
     if (GameManager.Instance != null)
     {
@@ -135,7 +148,9 @@ private void Die()
     }
 
     Destroy(gameObject);
+    AudioManager.Instance?.PlayExplosion();
 }
+
 
 }
 

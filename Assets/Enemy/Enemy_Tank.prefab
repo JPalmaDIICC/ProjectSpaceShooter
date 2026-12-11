@@ -126,6 +126,7 @@ MonoBehaviour:
   frequency: 3
   maxHealth: 3
   scoreValue: 300
+  explosionPrefab: {fileID: 4216747916186471109, guid: 4eeb836e1dc086a4dbb7f25711d529fd, type: 3}
 --- !u!50 &8419421952167853134
 Rigidbody2D:
   serializedVersion: 5

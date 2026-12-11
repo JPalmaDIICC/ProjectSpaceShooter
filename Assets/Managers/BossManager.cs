@@ -69,6 +69,8 @@ public class BossManager : MonoBehaviour
 
         bossSpawned = true;
 
+        AudioManager.Instance?.PlayBossMusic();
+
         Debug.Log("JEFE FINAL EN COMBATE");
     }
 }

@@ -66,6 +66,7 @@ public class TwinBee : MonoBehaviour
     {
         if (Time.timeScale == 0f)
             return;
+        AudioManager.Instance?.PlayPlayerShot();
 
         Instantiate(
             shotPrefab,

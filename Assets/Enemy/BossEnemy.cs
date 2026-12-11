@@ -18,6 +18,9 @@ public class BossEnemy : MonoBehaviour
     [SerializeField] private float phase2Interval = 1.2f;
     [SerializeField] private float phase3Interval = 0.8f;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject explosionPrefab;
+
     private int currentHealth;
     private float elapsedTime;
     private float nextFireTime;
@@ -251,18 +254,30 @@ public class BossEnemy : MonoBehaviour
         }
     }
 
-    private void Die()
+    
+private void Die()
+{
+    isDestroyed = true;
+
+    if (explosionPrefab != null)
     {
-        isDestroyed = true;
-
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.AddScore(scoreValue);
-        }
-
-        Debug.Log("JEFE FINAL DERROTADO");
-
-        Destroy(gameObject);
+        Instantiate(
+            explosionPrefab,
+            transform.position,
+            Quaternion.identity
+        );
     }
+
+    if (GameManager.Instance != null)
+    {
+        GameManager.Instance.AddScore(scoreValue);
+    }
+
+    Debug.Log("JEFE FINAL DERROTADO");
+
+    Destroy(gameObject);
+    AudioManager.Instance?.PlayExplosion();
+}
+
 }
 

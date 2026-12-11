@@ -53,7 +53,7 @@ public class EndGameManager : MonoBehaviour
         if (victory)
         {
             txtResult.text = "VICTORIA";
-
+            AudioManager.Instance?.PlayVictory();
             txtResult.color =
                 new Color32(101, 232, 178, 255);
 
@@ -63,6 +63,7 @@ public class EndGameManager : MonoBehaviour
         else
         {
             txtResult.text = "GAME OVER";
+            AudioManager.Instance?.PlayGameOver();
 
             txtResult.color =
                 new Color32(255, 103, 117, 255);

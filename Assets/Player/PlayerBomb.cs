@@ -12,6 +12,9 @@ public class PlayerBomb : MonoBehaviour
     [SerializeField] private int bombDamage = 3;
     [SerializeField] private float cooldown = 1f;
 
+    [Header("Effects")]
+    [SerializeField] private GameObject bombEffectPrefab;
+
     private int currentBombs;
     private float nextBombTime;
 
@@ -56,6 +59,16 @@ public class PlayerBomb : MonoBehaviour
             return;
 
         currentBombs--;
+        AudioManager.Instance?.PlayBomb();
+
+        if (bombEffectPrefab != null)
+{
+    Instantiate(
+        bombEffectPrefab,
+        transform.position,
+        Quaternion.identity
+    );
+}
 
         nextBombTime = Time.time + cooldown;
 

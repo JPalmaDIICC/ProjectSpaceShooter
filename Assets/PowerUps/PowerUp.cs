@@ -79,6 +79,8 @@ public class PowerUp : MonoBehaviour
 
         Debug.Log("Power Up obtenido: " + powerUpType);
 
+        AudioManager.Instance?.PlayPowerUp();
+
         Destroy(gameObject);
     }
 }
